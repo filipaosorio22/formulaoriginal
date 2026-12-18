@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-PT">
+<head><script src="/escala.js?v=1"></script><script src="theme-init.js?v=20261028v8"></script><script src="site-config.js?v=20261102e"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidatura · CEEN de fecho de ano | Filipa Osório</title>
+
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23faf6ef%22/><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23faf6ef%22 stroke=%22%23c9a86c%22 stroke-width=%224%22/><text x=%2250%22 y=%2266%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-weight=%22700%22 font-size=%2238%22 fill=%22%237a2535%22>FO</text></svg>">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-fo-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+  try { var t = localStorage.getItem('fo_theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ef; --ink:#2b241c; --muted:#6f6355; --soft:#8c7f6e;
+  --gold:#c9a86c; --deep:#9a7e52; --wine:#7a2535;
+  --card:#fffdf9; --field:#fffefb; --line:rgba(154,126,82,.30); --line-soft:rgba(154,126,82,.16);
+  --shadow:0 1px 2px rgba(80,60,30,.05),0 12px 40px -18px rgba(120,90,40,.28);
+  --serif:'Spectral','Lora',Georgia,serif; --body:'Lora',Georgia,serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#1d1915; --ink:#efe6d8; --muted:#bfb19c; --soft:#a39581;
+  --gold:#c9a86c; --deep:#d6b984; --wine:#d48a96;
+  --card:#25201a; --field:#211c17; --line:rgba(201,168,108,.30); --line-soft:rgba(201,168,108,.15);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 40px -18px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:660px;margin:0 auto;padding:28px 16px 64px}
+a{color:var(--deep)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:var(--sans);font-size:14px}
+.top a{text-decoration:none}
+.theme-btn{background:none;border:1px solid var(--line);color:var(--deep);border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:16px;display:grid;place-items:center}
+header{text-align:center;margin:18px 0 28px}
+h1{font-family:'Cormorant Garamond',var(--serif);font-weight:700;color:var(--wine);font-size:clamp(34px,8vw,46px);line-height:1.1;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 auto;max-width:31em;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;box-shadow:var(--shadow);padding:24px 20px;margin-bottom:18px}
+.card h2{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--wine);font-size:24px;margin:0 0 4px}
+.card .sub{font-size:15px;color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.full{grid-column:1/-1}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+label.lbl{display:block;font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.opt{text-transform:none;letter-spacing:0;font-weight:400;color:var(--soft)}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],textarea{
+  width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);background:var(--field);
+  border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px;outline:none;appearance:none;-webkit-appearance:none}
+textarea{min-height:150px;resize:vertical;line-height:1.5;overflow:hidden}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,108,.18)}
+.choice{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-family:var(--sans);font-size:15px;line-height:1.45}
+.choice:has(input:checked){border-color:var(--gold);background:rgba(201,168,108,.10)}
+.choice input{margin-top:3px;accent-color:#a8854f}
+.choice b{font-weight:600}
+.choice .pr{margin-left:auto;font-weight:600;white-space:nowrap;text-align:right}
+.choice .pr .was{display:block;font-weight:400;font-size:13px;opacity:.65}
+.hint{font-family:var(--sans);font-size:13.5px;color:var(--soft);margin:6px 0 0}
+.note{font-style:italic;color:var(--muted);font-size:15.5px;margin:0 0 16px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:4px}
+.chk input{margin-top:3px;accent-color:#a8854f}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.fchips label{cursor:pointer}.fchips input{position:absolute;opacity:0;pointer-events:none}.fchips span{display:inline-block;font-family:var(--sans);font-size:13.5px;color:var(--wine);border:1px solid var(--gold);border-radius:999px;padding:6px 14px;transition:background .15s}.fchips label:hover span{background:rgba(201,168,108,.14)}.fchips input:checked+span{background:var(--wine);border-color:var(--wine);color:#fff}.fchips input:focus-visible+span{outline:2px solid var(--wine);outline-offset:2px}.telrow{display:flex;gap:8px}.telrow select{flex:0 0 auto;width:108px;font-family:var(--sans);font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:0 8px}.telrow input{flex:1;min-width:0}
+.mic-row{display:flex;justify-content:flex-end;margin-top:6px}.mic-help{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--ink-soft);background:rgba(201,168,108,.12);border-radius:10px;padding:8px 12px;margin:6px 0 0}
+.mic{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:13px;color:var(--wine);background:none;border:1px solid var(--gold);border-radius:999px;padding:6px 12px;cursor:pointer}
+.mic:hover{background:rgba(201,168,108,.12)}
+.mic.on{background:var(--wine);border-color:var(--wine);color:#fff;animation:micp 1.4s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 0 6px rgba(122,37,53,.15)}}
+.err{color:var(--wine);font-family:var(--sans);font-size:14px;margin:12px 0 0;text-align:center}
+.err:empty{display:none}
+.actions{text-align:center;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:500;font-size:15.5px;letter-spacing:.04em;
+  color:#2b1f10;background:linear-gradient(135deg,#e2c891 0%,#c9a86c 45%,#a8854f 100%);border:0;border-radius:999px;padding:14px 30px;min-height:50px;cursor:pointer;text-decoration:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 24px -12px rgba(154,126,82,.75)}
+.total{font-family:var(--sans);font-size:15px;color:var(--muted);text-align:center;margin:0 0 12px}
+.total b{color:var(--ink);font-size:18px}
+.prazo{font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--ink);text-align:center;margin:0 0 14px;padding:10px 14px;border:0.5px solid var(--gold);border-radius:12px;background:rgba(201,168,108,.12)}
+.prazo b{color:var(--wine)}
+.combo{position:relative}
+.combo ul{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(26,20,16,.18);max-height:240px;overflow:auto}
+.combo li{padding:9px 10px;border-radius:8px;cursor:pointer;font-family:var(--sans);font-size:15px;color:var(--ink)}
+.combo li small{color:var(--muted);font-size:12.5px;margin-left:4px}
+.combo li.active{background:rgba(201,168,108,.18)}
+.combo li.none{cursor:default;color:var(--muted);font-size:13.5px}
+.wa-float{position:fixed;left:16px;bottom:16px;z-index:50;width:52px;height:52px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px -8px rgba(60,40,20,.45);display:grid;place-items:center}
+.wa-float svg{width:30px;height:30px}
+.wa-float:hover{background:#eefaf2}
+[hidden]{display:none !important}
+.done{text-align:center}
+.done p{color:var(--muted)}
+</style>
+<meta name="description" content="Candidatura à CEEN de fecho de ano, com bónus de análise dos mapas pessoais. 4 vagas, entre 28 e 31 de dezembro de 2026."><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://filipaosorio.com/candidatura-analise-energetica.html"><link rel="stylesheet" href="site-nav.css?v=20261028v4"><script src="site-ui.js?v=20261029v14" defer></script>
+<style>.opt-row{display:flex;flex-wrap:wrap;gap:8px}.sel{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px}.prazo{text-align:left!important}.vagas{display:inline-block;font-family:var(--sans);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);border:1px solid var(--gold);border-radius:999px;padding:5px 14px;margin-bottom:14px}</style></head>
+<body><header class="site-header"><nav class="site-main-nav" aria-label="Menu principal"><a class="site-brand" href="index.html">Filipa Osório</a><button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu-links">Menu <span aria-hidden="true">☰</span></button><div class="nav-links" id="site-menu-links"><a href="index.html">Início</a><a href="ceen.html">CEEN · Negócio</a><div class="readings-menu"><a href="leituras.html">Leituras Intuitivas</a><button class="readings-submenu-toggle" type="button" aria-expanded="false" aria-label="Páginas das Leituras">⌄</button><div class="readings-submenu"><a href="leituras.html">Leituras Intuitivas</a><a href="tarot.html">Leitura do Momento</a><a href="leitura-intuitiva.html">Leitura da Essência</a></div></div><a href="sessao-alinhamento.html">Sessão de Alinhamento</a><a href="artigos.html">Artigos</a><a href="#convites-dialog" data-partnerships-open aria-haspopup="dialog">Convites e parcerias</a></div><div class="site-tools"><button type="button" class="site-theme" data-site-theme aria-label="Alternar modo claro e noturno"><span data-mode-icon="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></span><span data-mode-icon="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></span></button><a class="site-language" href="marcar-sessao-en.html" aria-label="Switch to English" hreflang="en"><span class="selected">PT</span>/<span>EN</span></a></div><button class="theme-btn" hidden type="button" aria-hidden="true" tabindex="-1"></button><button class="size-btn" hidden type="button" aria-hidden="true" tabindex="-1"></button></nav></header>
+<div class="wrap">
+  <div class="top"><a href="ceen.html">← CEEN</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar modo claro/escuro">☾</button></div>
+  <header>
+    <span class="vagas">Fecho de ano · 4 vagas</span>
+    <h1>CEEN de fecho de ano</h1>
+    <p class="lead">A CEEN alinhada ao fecho de ano, com insights dos teus mapas pessoais como bónus. 4 vagas, entre 28 e 31 de dezembro de 2026.</p>
+  </header>
+
+  <form id="f" novalidate>
+    <div class="card">
+      <h2>Candidatura</h2>
+      <p class="prazo"><b>Bónus de fecho de ano:</b> analiso os insights dos teus mapas pessoais aplicados ao teu negócio. Depois de ler a tua candidatura falamos dos possíveis próximos passos.</p>
+      <p class="sub">Leio a tua candidatura e entro em contacto contigo com os possíveis próximos passos para o teu negócio neste momento.</p>
+      <div class="grid">
+        <div><label class="lbl" for="nome">Nome e apelido</label><input type="text" id="nome" autocomplete="name" maxlength="150"></div>
+        <div><label class="lbl" for="email">E-mail</label><input type="email" id="email" autocomplete="email" maxlength="254"></div>
+        <div class="full"><label class="lbl" for="tel">Telemóvel <span class="opt">(WhatsApp)</span></label><input type="tel" id="tel" autocomplete="tel" maxlength="30"></div>
+        <div class="full"><label class="lbl" for="negocio">O que fazes e há quanto tempo</label><textarea id="negocio" maxlength="3000"></textarea></div>
+        <div class="full"><label class="lbl">Em que fase sentes que o teu negócio está</label>
+          <label class="choice"><input type="radio" name="fase" value="A começar ou a validar a ideia"><span>A começar ou a validar a ideia</span></label>
+          <label class="choice"><input type="radio" name="fase" value="A crescer, mas sem clareza no caminho"><span>A crescer, mas sem clareza no caminho</span></label>
+          <label class="choice"><input type="radio" name="fase" value="Estável, mas cansada ou desmotivada"><span>Estável, mas cansada ou desmotivada</span></label>
+          <label class="choice"><input type="radio" name="fase" value="Em transição ou a pensar mudar"><span>Em transição ou a pensar mudar</span></label>
+        </div>
+        <div class="full"><label class="lbl" for="desalinhado">O que sentes que está desalinhado contigo no negócio</label><textarea id="desalinhado" maxlength="3000"></textarea></div>
+        <div class="full"><label class="lbl" for="tentado">O que já tentaste para mudar isso</label><textarea id="tentado" maxlength="3000"></textarea></div>
+        <div class="full"><label class="lbl" for="decisao">Que decisão ou mudança está a pedir-te atenção para 2027</label><textarea id="decisao" maxlength="3000"></textarea></div>
+        <div class="full"><label class="lbl">De que sentes que precisas mais neste momento <span class="opt">(podes escolher várias)</span></label>
+          <div class="fchips">
+            <label><input type="checkbox" name="apoio" value="Clareza sobre o caminho"><span>Clareza sobre o caminho</span></label>
+            <label><input type="checkbox" name="apoio" value="Estratégia e prioridades"><span>Estratégia e prioridades</span></label>
+            <label><input type="checkbox" name="apoio" value="Comunicar e vender sem me forçar"><span>Comunicar e vender sem me forçar</span></label>
+            <label><input type="checkbox" name="apoio" value="Ritmo e energia sustentáveis"><span>Ritmo e energia sustentáveis</span></label>
+            <label><input type="checkbox" name="apoio" value="Confiança para decidir"><span>Confiança para decidir</span></label>
+            <label><input type="checkbox" name="apoio" value="Ligar o negócio a quem sou"><span>Ligar o negócio a quem sou</span></label>
+          </div>
+        </div>
+        <div class="full"><label class="lbl" for="levar">O que gostavas de levar deste trabalho para 2027</label><textarea id="levar" maxlength="3000"></textarea></div>
+        <div class="full"><label class="lbl" for="datas">Dias e horas em que tens disponibilidade entre 28 e 31 de dezembro</label><textarea id="datas" maxlength="1000" style="min-height:90px"></textarea></div>
+        <div class="full"><label class="lbl" for="origem">Como chegaste até mim</label><input type="text" id="origem" maxlength="200"></div>
+        <div class="full"><label class="lbl" for="links">Site ou rede social do teu negócio</label><input type="text" id="links" maxlength="300"></div>
+      </div>
+      <p class="hint">Os dados de nascimento para os mapas pessoais só te peço depois, se avançarmos.</p>
+    </div>
+    <div class="card">
+      <label class="chk"><input type="checkbox" id="ok"><span>Aceito que a Filipa Osório use estes dados para me responder. <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+      <p class="err" id="err" role="status" aria-live="polite"></p>
+      <div class="actions"><button class="btn" id="btn" type="submit">Enviar candidatura</button></div>
+    </div>
+  </form>
+
+  <section class="card done" id="feito" hidden tabindex="-1">
+    <h2>Candidatura recebida</h2>
+    <p>Obrigada. Vou ler com atenção e entro em contacto contigo em breve, para falarmos dos possíveis próximos passos.</p>
+    <p><a href="index.html">Voltar ao site</a></p>
+  </section>
+</div>
+<footer class="site-footer"><p>© 2026 Filipa Osório</p><div><a href="https://www.instagram.com/filipaosorio" target="_blank" rel="noopener">Instagram</a><span>·</span><a href="https://filipaosorio.substack.com/subscribe" target="_blank" rel="noopener">Substack</a><span>·</span><a href="mailto:mail@filipaosorio.com">E-mail</a></div><div><a href="termos-ceen.html">Termos e condições CEEN</a><a href="termos-leitura-intuitiva.html">Termos dos serviços</a><a href="privacidade.html">Política de Privacidade</a><a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a></div></footer>
+<script src="site-config.js?v=20261102e"></script>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ try{var t=localStorage.getItem('fo_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}
+ $('themeBtn').addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',d);try{localStorage.setItem('fo_theme',d)}catch(e){}});
+ document.querySelectorAll('textarea').forEach(function(t){t.addEventListener('input',function(){t.style.height='auto';t.style.height=t.scrollHeight+'px'})});
+ var preview=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname)||location.search.indexOf('preview')>-1;
+ function fail(m){$('err').textContent=m;return false}
+ $('f').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var v=function(i){return $(i).value.trim()};
+  if(!v('nome')||!v('email')||!v('tel')||!v('negocio')||!v('desalinhado')||!v('tentado')||!v('decisao')||!v('levar')||!v('datas')||!v('origem')||!v('links')||!document.querySelector('input[name=fase]:checked')||!document.querySelector('input[name=apoio]:checked'))return fail('Falta preencher todas as perguntas.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return fail('O e-mail não parece estar certo.');
+  if(!$('ok').checked)return fail('Aceita a política de privacidade para continuar.');
+  $('err').textContent='';
+  
+  var lines=['Candidatura · CEEN de fecho de ano (28 a 31 dez 2026)','Nome: '+v('nome'),'E-mail: '+v('email'),'Telemóvel: '+v('tel'),'','O que faz / há quanto tempo: '+v('negocio'),'','Fase do negócio: '+(((document.querySelector('input[name=fase]:checked')||{}).value)||'-'),'','Desalinhado: '+v('desalinhado'),'','Já tentou: '+v('tentado'),'','Decisão para 2027: '+v('decisao'),'','Precisa de: '+(Array.prototype.map.call(document.querySelectorAll('input[name=apoio]:checked'),function(x){return x.value}).join('; ')||'-'),'','Levar para 2027: '+v('levar'),'Como chegou: '+v('origem'),'','Datas: '+v('datas'),'Site/rede: '+v('links'),'','Privacidade: aceite.'];
+  var btn=$('btn');
+  if(preview){btn.textContent='Pré-visualização: nada foi enviado';console.log(lines.join('\n'));return}
+  var key=(window.FO_PAY&&window.FO_PAY.web3formsKey)||'';
+  if(!key)return fail('O envio não está disponível agora. Escreve-me por e-mail.');
+  btn.disabled=true;btn.textContent='A enviar…';
+  try{
+   var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject:'Candidatura CEEN fecho de ano · '+v('nome'),from_name:'Site · Filipa Osório',replyto:v('email'),email:v('email'),message:lines.join('\n')})});
+   var j=await r.json();if(!r.ok||!j.success)throw Error('x');
+   $('f').hidden=true;$('feito').hidden=false;$('feito').focus();
+   if(typeof gtag==='function')gtag('event','candidatura_analise_energetica');
+  }catch(e){btn.disabled=false;btn.textContent='Tentar novamente';fail('Não foi possível enviar. Podes tentar outra vez ou escrever-me por e-mail.')}
+ });
+})();
+</script>
+</body></html>
