@@ -139,11 +139,11 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(20
         <div class="full"><label class="lbl" for="origem">Como chegaste até mim</label><input type="text" id="origem" maxlength="200"></div>
         <div class="full"><label class="lbl" for="links">Site ou rede social do teu negócio</label><input type="text" id="links" maxlength="300"></div>
       </div>
-      <p class="hint" style="margin:18px 0 10px"><b>Opcional · bónus dos mapas pessoais:</b> se já quiseres, partilha os teus dados de nascimento. Se não souberes a hora, deixa em branco.</p>
+      <p class="hint" style="margin:18px 0 10px"><b>Opcional · bónus dos mapas pessoais:</b> se já quiseres, partilha os teus dados de nascimento.</p>
       <div class="grid">
-        <div><label class="lbl" for="nasc">Data de nascimento</label><input type="date" id="nasc"></div>
-        <div><label class="lbl" for="hora">Hora de nascimento</label><input type="time" id="hora"></div>
-        <div class="full"><label class="lbl" for="localn">Local de nascimento</label><input type="text" id="localn" maxlength="200" placeholder="Cidade, país"></div>
+        <div><label class="lbl" for="nasc">Data de nascimento (dd/mm/aaaa)</label><input type="text" id="nasc" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off"></div>
+        <div><label class="lbl" for="hora">Hora de nascimento em 24h (se foi às 9 da noite, escreve 21:00)</label><input type="text" id="hora" inputmode="numeric" maxlength="5" placeholder="hh:mm, ex.: 21:00" autocomplete="off"></div>
+        <div class="full"><label class="lbl" for="local">Local de nascimento</label><div class="combo"><input type="text" id="local" maxlength="80" placeholder="Escreve a cidade, ex.: Coimbra" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cityList" autocomplete="off"><ul id="cityList" role="listbox" hidden></ul></div></div>
       </div>
     </div>
     <div class="card">
@@ -167,6 +167,8 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(20
  try{var t=localStorage.getItem('fo_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}
  $('themeBtn').addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',d);try{localStorage.setItem('fo_theme',d)}catch(e){}});
  document.querySelectorAll('textarea').forEach(function(t){t.addEventListener('input',function(){t.style.height='auto';t.style.height=t.scrollHeight+'px'})});
+ $('nasc').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').slice(0,8),o=d.slice(0,2);if(d.length>2)o+='/'+d.slice(2,4);if(d.length>4)o+='/'+d.slice(4);this.value=o});
+ $('hora').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').slice(0,4),o=d.slice(0,2);if(d.length>2)o+=':'+d.slice(2);this.value=o});
  var preview=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname)||location.search.indexOf('preview')>-1;
  function fail(m){$('err').textContent=m;return false}
  $('f').addEventListener('submit',async function(ev){
@@ -175,9 +177,12 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(20
   if(!v('nome')||!v('email')||!v('tel')||!v('negocio')||!v('desalinhado')||!v('tentado')||!v('decisao')||!v('levar')||!v('datas')||!v('origem')||!v('links')||!document.querySelector('input[name=fase]:checked')||!document.querySelector('input[name=apoio]:checked'))return fail('Falta preencher todas as perguntas.');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return fail('O e-mail não parece estar certo.');
   if(!$('ok').checked)return fail('Aceita a política de privacidade para continuar.');
+  var dn=v('nasc'),hn=v('hora');
+  if(dn){var mm=dn.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);var dt=mm&&new Date(+mm[3],+mm[2]-1,+mm[1]);if(!mm||dt.getDate()!==+mm[1]||dt.getMonth()!==+mm[2]-1)return fail('A data de nascimento deve estar no formato dd/mm/aaaa.')}
+  if(hn&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(hn))return fail('A hora de nascimento deve estar em 24h, por exemplo 21:00.');
   $('err').textContent='';
   
-  var lines=['Candidatura · CEEN de fecho de ano (28 a 31 dez 2026)','Nome: '+v('nome'),'E-mail: '+v('email'),'Telemóvel: '+v('tel'),'','O que faz / há quanto tempo: '+v('negocio'),'','Fase do negócio: '+(((document.querySelector('input[name=fase]:checked')||{}).value)||'-'),'','Desalinhado: '+v('desalinhado'),'','Já tentou: '+v('tentado'),'','Decisão para 2027: '+v('decisao'),'','Precisa de: '+(Array.prototype.map.call(document.querySelectorAll('input[name=apoio]:checked'),function(x){return x.value}).join('; ')||'-'),'','Levar para 2027: '+v('levar'),'Como chegou: '+v('origem'),'','Datas: '+v('datas'),'Site/rede: '+v('links'),'','Dados de nascimento (opcional): '+[v('nasc'),v('hora'),v('localn')].map(function(x){return x||'-'}).join(' | '),'','Privacidade: aceite.'];
+  var lines=['Candidatura · CEEN de fecho de ano (28 a 31 dez 2026)','Nome: '+v('nome'),'E-mail: '+v('email'),'Telemóvel: '+v('tel'),'','O que faz / há quanto tempo: '+v('negocio'),'','Fase do negócio: '+(((document.querySelector('input[name=fase]:checked')||{}).value)||'-'),'','Desalinhado: '+v('desalinhado'),'','Já tentou: '+v('tentado'),'','Decisão para 2027: '+v('decisao'),'','Precisa de: '+(Array.prototype.map.call(document.querySelectorAll('input[name=apoio]:checked'),function(x){return x.value}).join('; ')||'-'),'','Levar para 2027: '+v('levar'),'Como chegou: '+v('origem'),'','Datas: '+v('datas'),'Site/rede: '+v('links'),'','Dados de nascimento (opcional): '+[v('nasc'),v('hora'),v('local')].map(function(x){return x||'-'}).join(' | '),'','Privacidade: aceite.'];
   var btn=$('btn');
   if(preview){btn.textContent='Pré-visualização: nada foi enviado';console.log(lines.join('\n'));return}
   var key=(window.FO_PAY&&window.FO_PAY.web3formsKey)||'';
@@ -190,6 +195,36 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(20
    if(typeof gtag==='function')gtag('event','candidatura_analise_energetica');
   }catch(e){btn.disabled=false;btn.textContent='Tentar novamente';fail('Não foi possível enviar. Podes tentar outra vez ou escrever-me por e-mail.')}
  });
+})();
+</script>
+<script src="cidades.js?v=20261028v4"></script>
+<script>
+(function(){
+  var inp = document.getElementById('local'), list = document.getElementById('cityList'), cities = null, shown = [], act = -1;
+  function fold(t){ return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function load(){ if (cities || !window.FO_CITIES) return cities; cities = window.FO_CITIES.map(function(r){ var p = r.split('|'); var c = { name:p[0], country:p[1] }; c.f = fold(c.name); c.fl = fold(c.name + ', ' + c.country); return c; }); return cities; }
+  function closeL(){ list.hidden = true; inp.setAttribute('aria-expanded', 'false'); }
+  function paint(){ Array.prototype.forEach.call(list.children, function(li, k){ li.classList.toggle('active', k === act); }); }
+  function render(){
+    var q = fold(inp.value), all = load(); if (!q || !all){ closeL(); return; }
+    var a = [], b = [];
+    all.forEach(function(c){ if (c.f.indexOf(q) === 0 || c.fl.indexOf(q) === 0) a.push(c); else if (c.fl.indexOf(q) > -1) b.push(c); });
+    shown = a.concat(b).slice(0, 7); act = shown.length ? 0 : -1;
+    list.innerHTML = shown.length ? shown.map(function(c, k){ return '<li role="option" data-i="' + k + '"' + (k === act ? ' class="active"' : '') + '>' + esc(c.name) + '<small>' + esc(c.country) + '</small></li>'; }).join('') : '<li class="none">Não encontro esta cidade aqui. Podes escrevê-la à mesma, com o país.</li>';
+    list.hidden = false; inp.setAttribute('aria-expanded', 'true');
+  }
+  function pick(k){ var c = shown[k]; if (!c) return; inp.value = c.name + ', ' + c.country; closeL(); }
+  inp.addEventListener('input', render);
+  inp.addEventListener('focus', function(){ if (inp.value) render(); });
+  inp.addEventListener('blur', function(){ setTimeout(closeL, 120); });
+  inp.addEventListener('keydown', function(e){
+    if (list.hidden || !shown.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length; paint(); }
+    else if (e.key === 'Enter'){ e.preventDefault(); pick(act); }
+    else if (e.key === 'Escape'){ closeL(); }
+  });
+  list.addEventListener('mousedown', function(e){ var li = e.target.closest('li[data-i]'); if (!li) return; e.preventDefault(); pick(+li.getAttribute('data-i')); });
 })();
 </script>
 </body></html>
