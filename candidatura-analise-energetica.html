@@ -109,7 +109,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(20
     <div class="card">
       <h2>Candidatura</h2>
       <p class="prazo"><b>Bónus de fecho de ano:</b> analiso os insights dos teus mapas pessoais aplicados ao teu negócio. Depois de ler a tua candidatura falamos dos possíveis próximos passos.</p>
-      <p class="sub">Este formulário serve também de análise prévia do teu negócio, para eu me preparar antes de falarmos: quanto mais detalhe, melhor. Depois de o ler, entro em contacto contigo com os possíveis próximos passos para o teu negócio neste momento.</p>
+      <p class="sub">Este formulário serve também de análise prévia do teu negócio, para eu me preparar antes de falarmos: quanto mais detalhe, melhor. Depois de o ler, entro em contacto contigo com os possíveis próximos passos neste momento.</p>
       <div class="grid">
         <div><label class="lbl" for="nome">Nome e apelido</label><input type="text" id="nome" autocomplete="name" maxlength="150"></div>
         <div><label class="lbl" for="email">E-mail</label><input type="email" id="email" autocomplete="email" maxlength="254"></div>
@@ -139,7 +139,12 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(20
         <div class="full"><label class="lbl" for="origem">Como chegaste até mim</label><input type="text" id="origem" maxlength="200"></div>
         <div class="full"><label class="lbl" for="links">Site ou rede social do teu negócio</label><input type="text" id="links" maxlength="300"></div>
       </div>
-      <p class="hint">Os dados de nascimento para os mapas pessoais só te peço depois, se avançarmos.</p>
+      <p class="hint" style="margin:18px 0 10px"><b>Opcional · bónus dos mapas pessoais:</b> se já quiseres, partilha os teus dados de nascimento. Se não souberes a hora, deixa em branco.</p>
+      <div class="grid">
+        <div><label class="lbl" for="nasc">Data de nascimento</label><input type="date" id="nasc"></div>
+        <div><label class="lbl" for="hora">Hora de nascimento</label><input type="time" id="hora"></div>
+        <div class="full"><label class="lbl" for="localn">Local de nascimento</label><input type="text" id="localn" maxlength="200" placeholder="Cidade, país"></div>
+      </div>
     </div>
     <div class="card">
       <label class="chk"><input type="checkbox" id="ok"><span>Aceito que a Filipa Osório use estes dados para me responder. <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
@@ -172,7 +177,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(20
   if(!$('ok').checked)return fail('Aceita a política de privacidade para continuar.');
   $('err').textContent='';
   
-  var lines=['Candidatura · CEEN de fecho de ano (28 a 31 dez 2026)','Nome: '+v('nome'),'E-mail: '+v('email'),'Telemóvel: '+v('tel'),'','O que faz / há quanto tempo: '+v('negocio'),'','Fase do negócio: '+(((document.querySelector('input[name=fase]:checked')||{}).value)||'-'),'','Desalinhado: '+v('desalinhado'),'','Já tentou: '+v('tentado'),'','Decisão para 2027: '+v('decisao'),'','Precisa de: '+(Array.prototype.map.call(document.querySelectorAll('input[name=apoio]:checked'),function(x){return x.value}).join('; ')||'-'),'','Levar para 2027: '+v('levar'),'Como chegou: '+v('origem'),'','Datas: '+v('datas'),'Site/rede: '+v('links'),'','Privacidade: aceite.'];
+  var lines=['Candidatura · CEEN de fecho de ano (28 a 31 dez 2026)','Nome: '+v('nome'),'E-mail: '+v('email'),'Telemóvel: '+v('tel'),'','O que faz / há quanto tempo: '+v('negocio'),'','Fase do negócio: '+(((document.querySelector('input[name=fase]:checked')||{}).value)||'-'),'','Desalinhado: '+v('desalinhado'),'','Já tentou: '+v('tentado'),'','Decisão para 2027: '+v('decisao'),'','Precisa de: '+(Array.prototype.map.call(document.querySelectorAll('input[name=apoio]:checked'),function(x){return x.value}).join('; ')||'-'),'','Levar para 2027: '+v('levar'),'Como chegou: '+v('origem'),'','Datas: '+v('datas'),'Site/rede: '+v('links'),'','Dados de nascimento (opcional): '+[v('nasc'),v('hora'),v('localn')].map(function(x){return x||'-'}).join(' | '),'','Privacidade: aceite.'];
   var btn=$('btn');
   if(preview){btn.textContent='Pré-visualização: nada foi enviado';console.log(lines.join('\n'));return}
   var key=(window.FO_PAY&&window.FO_PAY.web3formsKey)||'';
